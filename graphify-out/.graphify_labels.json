@@ -111,8 +111,5 @@
   "109": "Fix",
   "110": "app/build.gradle",
   "111": "android/build.gradle",
-  "112": "PushMessage",
-  "113": "ToggleReminderUseCase",
-  "114": "Device",
-  "115": ".nearest"
+  "112": "PushMessage"
 }

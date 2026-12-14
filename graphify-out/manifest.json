@@ -19,11 +19,6 @@
     "ast_hash": "f395dd23a36b0c038c06dcce98385763",
     "semantic_hash": "f395dd23a36b0c038c06dcce98385763"
   },
-  ".claude/settings.json": {
-    "mtime": 1786180143.0,
-    "ast_hash": "5a4de91091baa1eb681284722200480b",
-    "semantic_hash": ""
-  },
   "src/main/java/me/niteshh/locationtracker/device/DeviceRegistered.java": {
     "mtime": 1786182805.0,
     "ast_hash": "fdcd2eb40e0061f28ef514decc391baf",
@@ -570,8 +565,8 @@
     "semantic_hash": ""
   },
   "src/main/java/me/niteshh/locationtracker/shared/exception/GlobalExceptionHandler.java": {
-    "mtime": 1796732131.3465583,
-    "ast_hash": "2d2174c046141887063e918894d3c65d",
+    "mtime": 1797251047.054425,
+    "ast_hash": "39a2d0b6c9b6296b2ef478b4e22535a7",
     "semantic_hash": ""
   },
   "src/main/java/me/niteshh/locationtracker/shared/exception/InvalidRadiusException.java": {
@@ -684,11 +679,6 @@
     "ast_hash": "e48e70e6646b1bd785cda0fe4ace7402",
     "semantic_hash": ""
   },
-  "CLAUDE.md": {
-    "mtime": 1786180258.0,
-    "ast_hash": "231fee51146c961d700c73915493d238",
-    "semantic_hash": ""
-  },
   "README.md": {
     "mtime": 1796972457.9234893,
     "ast_hash": "4ab5846a658c16541590ef208cd54bf8",
@@ -720,8 +710,8 @@
     "semantic_hash": ""
   },
   "src/main/resources/application.yml": {
-    "mtime": 1796880409.6568904,
-    "ast_hash": "5c0daac1baf0e77a8078815a85c220f4",
+    "mtime": 1797237889.791,
+    "ast_hash": "c11d9c8e4499245aa195dbc5fd78bf38",
     "semantic_hash": ""
   },
   "src/test/resources/application-test.yml": {
@@ -1255,8 +1245,8 @@
     "semantic_hash": ""
   },
   ".github/workflows/deploy.yml": {
-    "mtime": 1796971780.305,
-    "ast_hash": "1ae8ac8cf5b0d0aa84489819030fd6b3",
+    "mtime": 1797245557.961,
+    "ast_hash": "a6b305fd16462c32a0813b96375ec2bc",
     "semantic_hash": ""
   },
   "deploy/README.md": {
@@ -1357,6 +1347,11 @@
   "docs/images/stripD.webp": {
     "mtime": 1796914132.0831363,
     "ast_hash": "2c43d7c7e30094b0599feb4e2d1c040a",
+    "semantic_hash": ""
+  },
+  "src/test/java/me/niteshh/locationtracker/shared/exception/GlobalExceptionHandlerTest.java": {
+    "mtime": 1797251047.1928508,
+    "ast_hash": "90531064d9a170adf47a4814f305df30",
     "semantic_hash": ""
   }
 }
