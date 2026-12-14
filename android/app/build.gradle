@@ -1,0 +1,63 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The release key lives in android/keystore (never committed). build-apk.sh makes it on the first run.
+def signing = new Properties()
+def signingFile = rootProject.file('keystore/signing.properties')
+if (signingFile.exists()) {
+    signingFile.withInputStream { signing.load(it) }
+}
+
+android {
+    namespace 'me.niteshh.pingo'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'me.niteshh.pingo'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+        // ./build-apk.sh https://pingo.example.com puts the server address inside the app
+        resValue 'string', 'default_server', (project.findProperty('pingoServer') ?: '').toString()
+    }
+
+    signingConfigs {
+        release {
+            if (signingFile.exists()) {
+                storeFile rootProject.file("keystore/${signing['storeFile']}")
+                storePassword signing['storePassword']
+                keyAlias signing['keyAlias']
+                keyPassword signing['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            // No code shrinking: the page talks to Java through reflection-based @JavascriptInterface.
+            minifyEnabled false
+            signingConfig signingFile.exists() ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20231013'
+}

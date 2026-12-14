@@ -1,0 +1,69 @@
+# Pingo's database and Redis, for the GitHub Actions setup described in deploy/README.md.
+#
+# The app is not in this file. The workflow starts it with `docker run --env-file ~/apps/app2/.env`,
+# on Docker's default network. That container reaches these two through the gateway address of that
+# network (172.17.0.1 on most machines, set as DOCKER_GATEWAY in .env), on the ports published below.
+# Both ports are bound to that address only, so nothing from the internet can reach them.
+#
+# setup.sh copies this file to ~/apps/app2/ next to .env and starts it. All secrets come from that .env.
+name: pingo
+
+services:
+  db:
+    # Pingo needs PostGIS, which the plain postgres image does not have.
+    # Built on the official postgres image, so it works on ARM (Oracle Ampere) and x86 alike.
+    image: pingo-db:17
+    build:
+      dockerfile_inline: |
+        FROM postgres:17
+        RUN apt-get update \
+         && apt-get install -y --no-install-recommends postgresql-17-postgis-3 \
+         && rm -rf /var/lib/apt/lists/*
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pingo
+      POSTGRES_USER: pingo
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?run deploy/setup.sh on the server first}
+    ports:
+      # 5433, because an existing PostgreSQL usually holds 5432.
+      - "${DOCKER_GATEWAY:?run deploy/setup.sh on the server first}:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pingo -h 127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    mem_limit: 384m
+
+  redis:
+    # Only rate-limit counters and short locks live here, so nothing is saved to disk.
+    # It has a password, because every container on the default network can reach the published port.
+    image: redis:7-alpine
+    restart: unless-stopped
+    command:
+      - redis-server
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --maxmemory
+      - 48mb
+      - --maxmemory-policy
+      - volatile-ttl
+      - --requirepass
+      - ${REDIS_PASSWORD:?run deploy/setup.sh on the server first}
+    environment:
+      # redis-cli reads the password from here, for the health check below.
+      REDISCLI_AUTH: ${REDIS_PASSWORD}
+    ports:
+      - "${DOCKER_GATEWAY}:6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    mem_limit: 96m
+
+volumes:
+  pgdata:

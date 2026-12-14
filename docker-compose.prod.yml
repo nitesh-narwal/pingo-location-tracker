@@ -1,0 +1,68 @@
+# Server deployment: the app behind Caddy, which gets and renews the HTTPS certificate.
+# Phones only allow location, notifications and "install app" over HTTPS.
+#
+#   scripts/make_env.sh your.domain.example
+#   docker compose -f docker-compose.prod.yml up -d --build
+name: pingo
+
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pingo
+      POSTGRES_USER: pingo
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?run scripts/make_env.sh first}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pingo -h 127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:postgresql://postgres:5432/pingo
+      DB_USERNAME: pingo
+      DB_PASSWORD: ${DB_PASSWORD}
+      REDIS_HOST: redis
+      JWT_PRIVATE_KEY: ${JWT_PRIVATE_KEY:?run scripts/make_env.sh first}
+      JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY:?run scripts/make_env.sh first}
+      CORS_ALLOWED_ORIGINS: https://${DOMAIN:?run scripts/make_env.sh first}
+      REGISTRATION_OPEN: ${REGISTRATION_OPEN:-true}
+      MAPBOX_ACCESS_TOKEN: ${MAPBOX_ACCESS_TOKEN:-}
+      GEOCODER_USER_AGENT: ${GEOCODER_USER_AGENT:-self-hosted-reminder-app/1.0}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DOMAIN} --to app:8080
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy_data:/data
+    depends_on:
+      - app
+
+volumes:
+  pgdata:
+  caddy_data:

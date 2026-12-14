@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/pingo_test
+    username: pingo
+    password: pingo
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+pingo:
+  jwt:
+    private-key: ""
+    public-key: ""

@@ -1,0 +1,19 @@
+Photos from Unsplash (https://unsplash.com), used under the Unsplash License.
+
+sky-dawn.webp   Christopher Burns          https://unsplash.com/photos/D-fpL7F_MEI
+sky-day.webp    Bennett                    https://unsplash.com/photos/TOImIVQw_m4
+sky-dusk.webp   Rezaul Karim               https://unsplash.com/photos/102abqkKhbY
+sky-night.webp  Valentin Beauvais          https://unsplash.com/photos/yVUQlyRlJSw
+home.webp       Jakub Zerdzicki            https://unsplash.com/photos/UBIqmkNE96M
+shop.webp       nrd                        https://unsplash.com/photos/D6Tu_L3chLE
+parcel.webp     Jernej Breznik             https://unsplash.com/photos/t_dy7izleIQ
+medicine.webp   National Cancer Institute  https://unsplash.com/photos/byGTytEGjBo
+gym.webp        Samuel Girven              https://unsplash.com/photos/VJ2s0c20qCo
+work.webp       Ozkan Guner                https://unsplash.com/photos/OgaMSy-LFK0
+cafe.webp       Steffan Mitchell           https://unsplash.com/photos/gHrgeeCCkYA
+car.webp        Claude Gabriel             https://unsplash.com/photos/p3vvMhj_qjU
+place.webp      Anthony Reungere           https://unsplash.com/photos/s6xt1mwF_iU
+transit.webp    Kamil IZARET               https://unsplash.com/photos/sYfyD5vNZlg
+quiet.webp      Declan Sun                 https://unsplash.com/photos/Qd4tupWiyxk
+
+Icons: Phosphor Icons (MIT). Font: Overpass (SIL Open Font License, see /fonts/OFL.txt).

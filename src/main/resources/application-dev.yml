@@ -1,0 +1,15 @@
+spring:
+  jpa:
+    show-sql: true
+
+logging:
+  level:
+    me.niteshh.locationtracker: DEBUG
+    org.hibernate.SQL: DEBUG
+
+pingo:
+  cors:
+    allowed-origins: http://localhost:5173,http://localhost:4173
+  cookie:
+    # Lets a phone on the same Wi-Fi stay signed in over plain http. Never use the dev profile on a server.
+    secure: ${COOKIE_SECURE:false}

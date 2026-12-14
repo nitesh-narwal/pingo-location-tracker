@@ -1,0 +1,60 @@
+{
+  "communities": {
+    "0": [
+      "mvnw",
+      "mvnw__entry",
+      "mvnw_clean",
+      "mvnw_die",
+      "mvnw_exec_maven",
+      "mvnw_hash_string",
+      "mvnw_native_path",
+      "mvnw_set_java_home",
+      "mvnw_trim",
+      "mvnw_verbose"
+    ],
+    "1": [
+      "org_junit_jupiter_api_test",
+      "org_springframework_boot_test_context_springboottest",
+      "src_test_java_me_niteshh_locationtracker_locationtrackerapplicationtests",
+      "src_test_java_me_niteshh_locationtracker_locationtrackerapplicationtests_locationtrackerapplicationtests",
+      "src_test_java_me_niteshh_locationtracker_locationtrackerapplicationtests_locationtrackerapplicationtests_contextloads"
+    ],
+    "2": [
+      "org_springframework_boot_autoconfigure_springbootapplication",
+      "src_main_java_me_niteshh_locationtracker_locationtrackerapplication",
+      "src_main_java_me_niteshh_locationtracker_locationtrackerapplication_locationtrackerapplication",
+      "src_main_java_me_niteshh_locationtracker_locationtrackerapplication_locationtrackerapplication_main"
+    ],
+    "3": [
+      "pkg_me_niteshh_location_tracker"
+    ]
+  },
+  "cohesion": {
+    "0": 0.3333333333333333,
+    "1": 0.6,
+    "2": 0.6666666666666666,
+    "3": 1.0
+  },
+  "gods": [
+    {
+      "id": "src_main_java_me_niteshh_locationtracker_locationtrackerapplication_locationtrackerapplication",
+      "label": "LocationTrackerApplication",
+      "degree": 3
+    },
+    {
+      "id": "src_test_java_me_niteshh_locationtracker_locationtrackerapplicationtests_locationtrackerapplicationtests",
+      "label": "LocationTrackerApplicationTests",
+      "degree": 3
+    },
+    {
+      "id": "pkg_me_niteshh_location_tracker",
+      "label": "me.niteshh:location-tracker",
+      "degree": 0
+    }
+  ],
+  "surprises": [],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}

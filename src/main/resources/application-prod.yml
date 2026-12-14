@@ -1,0 +1,27 @@
+spring:
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    root: INFO
+    me.niteshh.locationtracker: INFO
+
+server:
+  forward-headers-strategy: native
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+# The API map is for developers: a server on the internet does not publish it.
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

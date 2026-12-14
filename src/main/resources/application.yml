@@ -1,0 +1,88 @@
+spring:
+  application:
+    name: location-tracker
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT}
+      password: ${REDIS_PASSWORD}
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${PORT:8080}
+  # X-Forwarded-* can be forged by direct clients; only the prod profile (behind a proxy) trusts it.
+  forward-headers-strategy: ${FORWARD_HEADERS_STRATEGY:none}
+  error:
+    include-message: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+
+springdoc:
+  api-docs:
+    path: /api/v1/openapi
+  swagger-ui:
+    path: /api/v1/docs
+
+pingo:
+  cookie:
+    secure: ${COOKIE_SECURE:true}
+  jwt:
+    issuer: pingo
+    access-token-ttl-minutes: 15
+    refresh-token-ttl-days: 30
+    private-key: ${JWT_PRIVATE_KEY}
+    public-key: ${JWT_PUBLIC_KEY}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:18080,http://localhost:5173,http://localhost:4173}
+  rate-limit:
+    auth-requests-per-minute: ${AUTH_RATE_LIMIT:5}
+    api-requests-per-minute: ${API_RATE_LIMIT:100}
+  geofence:
+    dedup-cooldown-minutes: ${GEOFENCE_DEDUP_COOLDOWN_MINUTES:30}
+    min-radius-meters: 50
+    max-radius-meters: 5000
+  soft-delete:
+    retention-days: ${SOFT_DELETE_RETENTION_DAYS:90}
+  webpush:
+    public-key: ${VAPID_PUBLIC_KEY}
+    private-key: ${VAPID_PRIVATE_KEY}
+    subject: ${VAPID_SUBJECT:mailto:contact@niteshh.me}
+  registration:
+    open: ${REGISTRATION_OPEN:true}
+  geocoder:
+    provider: ${GEOCODER:auto}
+    osm-url: ${GEOCODER_OSM_URL:https://nominatim.openstreetmap.org/search}
+    user-agent: ${GEOCODER_USER_AGENT:self-hosted-reminder-app/1.0}
+  mapbox:
+    access-token: ${MAPBOX_ACCESS_TOKEN:}
+    geocode-url: https://api.mapbox.com/geocoding/v5/mapbox.places

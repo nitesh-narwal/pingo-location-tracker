@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="park"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_park"
+        android:shortcutShortLabel="@string/shortcut_park_short"
+        android:shortcutLongLabel="@string/shortcut_park_long">
+        <intent
+            android:action="me.niteshh.pingo.PARK"
+            android:targetClass="me.niteshh.pingo.MainActivity"
+            android:targetPackage="me.niteshh.pingo" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="share"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_share"
+        android:shortcutShortLabel="@string/shortcut_share_short"
+        android:shortcutLongLabel="@string/shortcut_share_long">
+        <intent
+            android:action="me.niteshh.pingo.SHARE"
+            android:targetClass="me.niteshh.pingo.MainActivity"
+            android:targetPackage="me.niteshh.pingo" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="new"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_add"
+        android:shortcutShortLabel="@string/shortcut_new_short"
+        android:shortcutLongLabel="@string/shortcut_new_long">
+        <intent
+            android:action="me.niteshh.pingo.NEW"
+            android:targetClass="me.niteshh.pingo.MainActivity"
+            android:targetPackage="me.niteshh.pingo" />
+    </shortcut>
+</shortcuts>

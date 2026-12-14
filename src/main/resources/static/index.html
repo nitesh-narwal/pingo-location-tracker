@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101b34">
+  <title>Pingo</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="preload" href="/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+  <symbol id="i-mark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="2" opacity=".45"/><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.8" fill="#ffc24b"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 20 21 12 16.6 4 21Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 256 256"><path fill="currentColor" d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8"/></symbol>
+  <symbol id="i-sign-out" viewBox="0 0 256 256"><path fill="currentColor" d="M120 216a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8V40a8 8 0 0 1 8-8h64a8 8 0 0 1 0 16H56v160h56a8 8 0 0 1 8 8m109.66-93.66l-40-40a8 8 0 0 0-11.32 11.32L204.69 120H112a8 8 0 0 0 0 16h92.69l-26.35 26.34a8 8 0 0 0 11.32 11.32l40-40a8 8 0 0 0 0-11.32"/></symbol>
+  <symbol id="i-download-simple" viewBox="0 0 256 256"><path fill="currentColor" d="M224 144v64a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8v-64a8 8 0 0 1 16 0v56h160v-56a8 8 0 0 1 16 0m-101.66 5.66a8 8 0 0 0 11.32 0l40-40a8 8 0 0 0-11.32-11.32L136 124.69V32a8 8 0 0 0-16 0v92.69L93.66 98.34a8 8 0 0 0-11.32 11.32Z"/></symbol>
+  <symbol id="i-car-simple" viewBox="0 0 256 256"><path fill="currentColor" d="M240 104h-10.8l-27.78-62.5A16 16 0 0 0 186.8 32H69.2a16 16 0 0 0-14.62 9.5L26.8 104H16a8 8 0 0 0 0 16h8v80a16 16 0 0 0 16 16h24a16 16 0 0 0 16-16v-16h96v16a16 16 0 0 0 16 16h24a16 16 0 0 0 16-16v-80h8a8 8 0 0 0 0-16M69.2 48h117.6l24.89 56H44.31ZM216 200h-24v-24a8 8 0 0 0-8-8H72a8 8 0 0 0-8 8v24H40v-80h176Z"/></symbol>
+  <symbol id="i-share-network" viewBox="0 0 256 256"><path fill="currentColor" d="M176 160a39.9 39.9 0 0 0-28.62 12.09l-46.1-29.63a39.8 39.8 0 0 0 0-28.92l46.1-29.63a40 40 0 1 0-8.66-13.45l-46.1 29.63a40 40 0 1 0 0 55.82l46.1 29.63A40 40 0 1 0 176 160m0-128a24 24 0 1 1-24 24a24 24 0 0 1 24-24M64 152a24 24 0 1 1 24-24a24 24 0 0 1-24 24m112 72a24 24 0 1 1 24-24a24 24 0 0 1-24 24"/></symbol>
+  <symbol id="i-broadcast" viewBox="0 0 256 256"><path fill="currentColor" d="M128 88a40 40 0 1 0 40 40a40 40 0 0 0-40-40m0 64a24 24 0 1 1 24-24a24 24 0 0 1-24 24m73.71 7.14a80 80 0 0 1-14.08 22.2a8 8 0 0 1-11.92-10.67a63.95 63.95 0 0 0 0-85.33a8 8 0 1 1 11.92-10.67a80.08 80.08 0 0 1 14.08 84.47M69 103.09a64 64 0 0 0 11.26 67.58a8 8 0 0 1-11.92 10.67a79.93 79.93 0 0 1 0-106.67a8 8 0 1 1 11.95 10.67A63.8 63.8 0 0 0 69 103.09M248 128a119.58 119.58 0 0 1-34.29 84a8 8 0 1 1-11.42-11.2a103.9 103.9 0 0 0 0-145.56A8 8 0 1 1 213.71 44A119.58 119.58 0 0 1 248 128M53.71 200.78A8 8 0 1 1 42.29 212a119.87 119.87 0 0 1 0-168a8 8 0 1 1 11.42 11.2a103.9 103.9 0 0 0 0 145.56Z"/></symbol>
+  <symbol id="i-stop-fill" viewBox="0 0 256 256"><path fill="currentColor" d="M216 56v144a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h144a16 16 0 0 1 16 16"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 256 256"><path fill="currentColor" d="M216 48h-40v-8a24 24 0 0 0-24-24h-48a24 24 0 0 0-24 24v8H40a8 8 0 0 0 0 16h8v144a16 16 0 0 0 16 16h128a16 16 0 0 0 16-16V64h8a8 8 0 0 0 0-16M96 40a8 8 0 0 1 8-8h48a8 8 0 0 1 8 8v8H96Zm96 168H64V64h128Zm-80-104v64a8 8 0 0 1-16 0v-64a8 8 0 0 1 16 0m48 0v64a8 8 0 0 1-16 0v-64a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-pencil-simple" viewBox="0 0 256 256"><path fill="currentColor" d="m227.31 73.37l-44.68-44.69a16 16 0 0 0-22.63 0L36.69 152A15.86 15.86 0 0 0 32 163.31V208a16 16 0 0 0 16 16h44.69a15.86 15.86 0 0 0 11.31-4.69L227.31 96a16 16 0 0 0 0-22.63M92.69 208H48v-44.69l88-88L180.69 120ZM192 108.68L147.31 64l24-24L216 84.68Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 256 256"><path fill="currentColor" d="M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128L50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 256 256"><path fill="currentColor" d="m229.66 77.66l-128 128a8 8 0 0 1-11.32 0l-56-56a8 8 0 0 1 11.32-11.32L96 188.69L218.34 66.34a8 8 0 0 1 11.32 11.32"/></symbol>
+  <symbol id="i-crosshair" viewBox="0 0 256 256"><path fill="currentColor" d="M232 120h-8.34A96.14 96.14 0 0 0 136 32.34V24a8 8 0 0 0-16 0v8.34A96.14 96.14 0 0 0 32.34 120H24a8 8 0 0 0 0 16h8.34A96.14 96.14 0 0 0 120 223.66V232a8 8 0 0 0 16 0v-8.34A96.14 96.14 0 0 0 223.66 136H232a8 8 0 0 0 0-16m-96 87.6V200a8 8 0 0 0-16 0v7.6A80.15 80.15 0 0 1 48.4 136H56a8 8 0 0 0 0-16h-7.6A80.15 80.15 0 0 1 120 48.4V56a8 8 0 0 0 16 0v-7.6a80.15 80.15 0 0 1 71.6 71.6H200a8 8 0 0 0 0 16h7.6a80.15 80.15 0 0 1-71.6 71.6M128 88a40 40 0 1 0 40 40a40 40 0 0 0-40-40m0 64a24 24 0 1 1 24-24a24 24 0 0 1-24 24"/></symbol>
+  <symbol id="i-map-trifold" viewBox="0 0 256 256"><path fill="currentColor" d="M228.92 49.69a8 8 0 0 0-6.86-1.45l-61.13 15.28l-61.35-30.68a8 8 0 0 0-5.52-.6l-64 16A8 8 0 0 0 24 56v144a8 8 0 0 0 9.94 7.76l61.13-15.28l61.35 30.68a8.15 8.15 0 0 0 3.58.84a8 8 0 0 0 1.94-.24l64-16A8 8 0 0 0 232 200V56a8 8 0 0 0-3.08-6.31M104 52.94l48 24v126.12l-48-24Zm-64 9.31l48-12v127.5l-48 12Zm176 131.5l-48 12V78.25l48-12Z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 256 256"><path fill="currentColor" d="M221.87 83.16A104.1 104.1 0 1 1 195.67 49l22.67-22.68a8 8 0 0 1 11.32 11.32l-96 96a8 8 0 0 1-11.32-11.32l27.72-27.72a40 40 0 1 0 17.87 31.09a8 8 0 1 1 16-.9a56 56 0 1 1-22.38-41.65l22.75-22.75a87.88 87.88 0 1 0 23.13 29.67a8 8 0 0 1 14.44-6.9"/></symbol>
+  <symbol id="i-bell-ringing" viewBox="0 0 256 256"><path fill="currentColor" d="M224 71.1a8 8 0 0 1-10.78-3.42a94.13 94.13 0 0 0-33.46-36.91a8 8 0 1 1 8.54-13.54a111.46 111.46 0 0 1 39.12 43.09A8 8 0 0 1 224 71.1M35.71 72a8 8 0 0 0 7.1-4.32a94.13 94.13 0 0 1 33.46-36.91a8 8 0 1 0-8.54-13.54a111.46 111.46 0 0 0-39.12 43.09A8 8 0 0 0 35.71 72m186.1 103.94A16 16 0 0 1 208 200h-40.8a40 40 0 0 1-78.4 0H48a16 16 0 0 1-13.79-24.06C43.22 160.39 48 138.28 48 112a80 80 0 0 1 160 0c0 26.27 4.78 48.38 13.81 63.94M150.62 200h-45.24a24 24 0 0 0 45.24 0M208 184c-10.64-18.27-16-42.49-16-72a64 64 0 0 0-128 0c0 29.52-5.38 53.74-16 72Z"/></symbol>
+  <symbol id="i-person-simple-walk" viewBox="0 0 256 256"><path fill="currentColor" d="M152 80a32 32 0 1 0-32-32a32 32 0 0 0 32 32m0-48a16 16 0 1 1-16 16a16 16 0 0 1 16-16m64 112a8 8 0 0 1-8 8c-35.31 0-52.95-17.81-67.12-32.12c-2.74-2.77-5.36-5.4-8-7.84l-13.43 30.88l37.2 26.57A8 8 0 0 1 160 176v56a8 8 0 0 1-16 0v-51.88l-31.07-22.2l-33.59 77.27A8 8 0 0 1 72 240a7.8 7.8 0 0 1-3.19-.67a8 8 0 0 1-4.15-10.52l54.08-124.37c-9.31-1.65-20.92 1.2-34.7 8.58a164 164 0 0 0-30.57 21.77a8 8 0 0 1-10.95-11.66c2.5-2.35 61.69-57.23 98.72-25.08c3.83 3.32 7.48 7 11 10.57C166.19 122.7 179.36 136 208 136a8 8 0 0 1 8 8"/></symbol>
+  <symbol id="i-caret-down" viewBox="0 0 256 256"><path fill="currentColor" d="m213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32"/></symbol>
+  <symbol id="i-gps-fix" viewBox="0 0 256 256"><path fill="currentColor" d="M240 120h-24.37A88.13 88.13 0 0 0 136 40.37V16a8 8 0 0 0-16 0v24.37A88.13 88.13 0 0 0 40.37 120H16a8 8 0 0 0 0 16h24.37A88.13 88.13 0 0 0 120 215.63V240a8 8 0 0 0 16 0v-24.37A88.13 88.13 0 0 0 215.63 136H240a8 8 0 0 0 0-16m-112 80a72 72 0 1 1 72-72a72.08 72.08 0 0 1-72 72m0-112a40 40 0 1 0 40 40a40 40 0 0 0-40-40m0 64a24 24 0 1 1 24-24a24 24 0 0 1-24 24"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 256 256"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m44.42-143.16l-64 32a8.05 8.05 0 0 0-3.58 3.58l-32 64A8 8 0 0 0 80 184a8.1 8.1 0 0 0 3.58-.84l64-32a8.05 8.05 0 0 0 3.58-3.58l32-64a8 8 0 0 0-10.74-10.74M138 138l-40.11 20.11L118 118l40.15-20.07Z"/></symbol>
+  <symbol id="i-speaker-high" viewBox="0 0 256 256"><path fill="currentColor" d="M155.51 24.81a8 8 0 0 0-8.42.88L77.25 80H32a16 16 0 0 0-16 16v64a16 16 0 0 0 16 16h45.25l69.84 54.31A8 8 0 0 0 160 224V32a8 8 0 0 0-4.49-7.19M32 96h40v64H32Zm112 111.64l-56-43.55V91.91l56-43.55Zm54-106.08a40 40 0 0 1 0 52.88a8 8 0 0 1-12-10.58a24 24 0 0 0 0-31.72a8 8 0 0 1 12-10.58M248 128a79.9 79.9 0 0 1-20.37 53.34a8 8 0 0 1-11.92-10.67a64 64 0 0 0 0-85.33a8 8 0 1 1 11.92-10.67A79.83 79.83 0 0 1 248 128"/></symbol>
+  <symbol id="i-bluetooth" viewBox="0 0 256 256"><path fill="currentColor" d="M196.8 169.6L141.33 128l55.47-41.6a8 8 0 0 0 0-12.8l-64-48A8 8 0 0 0 120 32v80L68.8 73.6a8 8 0 0 0-9.6 12.8l55.47 41.6l-55.47 41.6a8 8 0 1 0 9.6 12.8L120 144v80a8 8 0 0 0 12.8 6.4l64-48a8 8 0 0 0 0-12.8M136 48l42.67 32L136 112Zm0 160v-64l42.67 32Z"/></symbol>
+  <symbol id="i-gear-six" viewBox="0 0 256 256"><path fill="currentColor" d="M128 80a48 48 0 1 0 48 48a48.05 48.05 0 0 0-48-48m0 80a32 32 0 1 1 32-32a32 32 0 0 1-32 32m109.94-52.79a8 8 0 0 0-3.89-5.4l-29.83-17l-.12-33.62a8 8 0 0 0-2.83-6.08a111.9 111.9 0 0 0-36.72-20.67a8 8 0 0 0-6.46.59L128 41.85L97.88 25a8 8 0 0 0-6.47-.6a112.1 112.1 0 0 0-36.68 20.75a8 8 0 0 0-2.83 6.07l-.15 33.65l-29.83 17a8 8 0 0 0-3.89 5.4a106.5 106.5 0 0 0 0 41.56a8 8 0 0 0 3.89 5.4l29.83 17l.12 33.62a8 8 0 0 0 2.83 6.08a111.9 111.9 0 0 0 36.72 20.67a8 8 0 0 0 6.46-.59L128 214.15L158.12 231a7.9 7.9 0 0 0 3.9 1a8.1 8.1 0 0 0 2.57-.42a112.1 112.1 0 0 0 36.68-20.73a8 8 0 0 0 2.83-6.07l.15-33.65l29.83-17a8 8 0 0 0 3.89-5.4a106.5 106.5 0 0 0-.03-41.52m-15 34.91l-28.57 16.25a8 8 0 0 0-3 3c-.58 1-1.19 2.06-1.81 3.06a7.94 7.94 0 0 0-1.22 4.21l-.15 32.25a95.9 95.9 0 0 1-25.37 14.3L134 199.13a8 8 0 0 0-3.91-1h-3.83a8.1 8.1 0 0 0-4.1 1l-28.84 16.1A96 96 0 0 1 67.88 201l-.11-32.2a8 8 0 0 0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.1 8.1 0 0 0-3-3.06l-28.6-16.29a90.5 90.5 0 0 1 0-28.26l28.52-16.28a8 8 0 0 0 3-3c.58-1 1.19-2.06 1.81-3.06a7.94 7.94 0 0 0 1.22-4.21l.15-32.25a95.9 95.9 0 0 1 25.37-14.3L122 56.87a8 8 0 0 0 4.1 1h3.64a8.1 8.1 0 0 0 4.1-1l28.84-16.1A96 96 0 0 1 188.12 55l.11 32.2a8 8 0 0 0 1.22 4.22c.62 1 1.23 2 1.8 3.06a8.1 8.1 0 0 0 3 3.06l28.6 16.29a90.5 90.5 0 0 1 .05 28.29Z"/></symbol>
+  <symbol id="i-alarm" viewBox="0 0 256 256"><path fill="currentColor" d="M128 40a96 96 0 1 0 96 96a96.11 96.11 0 0 0-96-96m0 176a80 80 0 1 1 80-80a80.09 80.09 0 0 1-80 80M61.66 37.66l-32 32a8 8 0 0 1-11.32-11.32l32-32a8 8 0 0 1 11.32 11.32m176 32a8 8 0 0 1-11.32 0l-32-32a8 8 0 0 1 11.32-11.32l32 32a8 8 0 0 1 0 11.32M184 128a8 8 0 0 1 0 16h-56a8 8 0 0 1-8-8V80a8 8 0 0 1 16 0v48Z"/></symbol>
+  <symbol id="i-moon-stars" viewBox="0 0 256 256"><path fill="currentColor" d="M240 96a8 8 0 0 1-8 8h-16v16a8 8 0 0 1-16 0v-16h-16a8 8 0 0 1 0-16h16V72a8 8 0 0 1 16 0v16h16a8 8 0 0 1 8 8m-96-40h8v8a8 8 0 0 0 16 0v-8h8a8 8 0 0 0 0-16h-8v-8a8 8 0 0 0-16 0v8h-8a8 8 0 0 0 0 16m72.77 97a8 8 0 0 1 1.43 8A96 96 0 1 1 95.07 37.8a8 8 0 0 1 10.6 9.06a88.07 88.07 0 0 0 103.47 103.47a8 8 0 0 1 7.63 2.67m-19.39 14.88c-1.79.09-3.59.14-5.38.14A104.11 104.11 0 0 1 88 64c0-1.79 0-3.59.14-5.38a80 80 0 1 0 109.24 109.24Z"/></symbol>
+  <symbol id="i-shield-check" viewBox="0 0 256 256"><path fill="currentColor" d="M208 40H48a16 16 0 0 0-16 16v56c0 52.72 25.52 84.67 46.93 102.19c23.06 18.86 46 25.26 47 25.53a8 8 0 0 0 4.2 0c1-.27 23.91-6.67 47-25.53C198.48 196.67 224 164.72 224 112V56a16 16 0 0 0-16-16m0 72c0 37.07-13.66 67.16-40.6 89.42a129.3 129.3 0 0 1-39.4 22.2a128.3 128.3 0 0 1-38.92-21.81C61.82 179.51 48 149.3 48 112V56h160ZM82.34 141.66a8 8 0 0 1 11.32-11.32L112 148.69l50.34-50.35a8 8 0 0 1 11.32 11.32l-56 56a8 8 0 0 1-11.32 0Z"/></symbol>
+  <symbol id="i-battery-charging" viewBox="0 0 256 256"><path fill="currentColor" d="M200 56H32A24 24 0 0 0 8 80v96a24 24 0 0 0 24 24h168a24 24 0 0 0 24-24V80a24 24 0 0 0-24-24m8 120a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8V80a8 8 0 0 1 8-8h168a8 8 0 0 1 8 8Zm48-80v64a8 8 0 0 1-16 0V96a8 8 0 0 1 16 0m-117.19 27.79a8 8 0 0 1 .35 7.79l-16 32a8 8 0 0 1-14.32-7.16L119.06 136H100a8 8 0 0 1-7.16-11.58l16-32a8 8 0 1 1 14.32 7.16L112.94 120H132a8 8 0 0 1 6.81 3.79"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 256 256"><path fill="currentColor" d="M173.66 98.34a8 8 0 0 1 0 11.32l-56 56a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L112 148.69l50.34-50.35a8 8 0 0 1 11.32 0M232 128A104 104 0 1 1 128 24a104.11 104.11 0 0 1 104 104m-16 0a88 88 0 1 0-88 88a88.1 88.1 0 0 0 88-88"/></symbol>
+  <symbol id="i-warning-circle" viewBox="0 0 256 256"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m-8-80V80a8 8 0 0 1 16 0v56a8 8 0 0 1-16 0m20 36a12 12 0 1 1-12-12a12 12 0 0 1 12 12"/></symbol>
+  <symbol id="i-key" viewBox="0 0 256 256"><path fill="currentColor" d="M216.57 39.43a80 80 0 0 0-132.66 81.35L28.69 176A15.86 15.86 0 0 0 24 187.31V216a16 16 0 0 0 16 16h32a8 8 0 0 0 8-8v-16h16a8 8 0 0 0 8-8v-16h16a8 8 0 0 0 5.66-2.34l9.56-9.57A79.7 79.7 0 0 0 160 176h.1a80 80 0 0 0 56.47-136.57M224 98.1c-1.09 34.09-29.75 61.86-63.89 61.9H160a63.7 63.7 0 0 1-23.65-4.51a8 8 0 0 0-8.84 1.68L116.69 168H96a8 8 0 0 0-8 8v16H72a8 8 0 0 0-8 8v16H40v-28.69l58.83-58.82a8 8 0 0 0 1.68-8.84A63.7 63.7 0 0 1 96 95.92c0-34.14 27.81-62.8 61.9-63.89A64 64 0 0 1 224 98.1M192 76a12 12 0 1 1-12-12a12 12 0 0 1 12 12"/></symbol>
+  <symbol id="i-user-circle" viewBox="0 0 256 256"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24M74.08 197.5a64 64 0 0 1 107.84 0a87.83 87.83 0 0 1-107.84 0M96 120a32 32 0 1 1 32 32a32 32 0 0 1-32-32m97.76 66.41a79.66 79.66 0 0 0-36.06-28.75a48 48 0 1 0-59.4 0a79.66 79.66 0 0 0-36.06 28.75a88 88 0 1 1 131.52 0"/></symbol>
+  <symbol id="i-device-mobile" viewBox="0 0 256 256"><path fill="currentColor" d="M176 16H80a24 24 0 0 0-24 24v176a24 24 0 0 0 24 24h96a24 24 0 0 0 24-24V40a24 24 0 0 0-24-24M72 64h112v128H72Zm8-32h96a8 8 0 0 1 8 8v8H72v-8a8 8 0 0 1 8-8m96 192H80a8 8 0 0 1-8-8v-8h112v8a8 8 0 0 1-8 8"/></symbol>
+  <symbol id="i-lock-key" viewBox="0 0 256 256"><path fill="currentColor" d="M128 112a28 28 0 0 0-8 54.83V184a8 8 0 0 0 16 0v-17.17a28 28 0 0 0-8-54.83m0 40a12 12 0 1 1 12-12a12 12 0 0 1-12 12m80-72h-32V56a48 48 0 0 0-96 0v24H48a16 16 0 0 0-16 16v112a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V96a16 16 0 0 0-16-16M96 56a32 32 0 0 1 64 0v24H96Zm112 152H48V96h160z"/></symbol>
+  <symbol id="i-arrow-clockwise" viewBox="0 0 256 256"><path fill="currentColor" d="M240 56v48a8 8 0 0 1-8 8h-48a8 8 0 0 1 0-16h27.4l-26.59-24.36l-.25-.24a80 80 0 1 0-1.67 114.78a8 8 0 0 1 11 11.63A95.44 95.44 0 0 1 128 224h-1.32a96 96 0 1 1 69.07-164L224 85.8V56a8 8 0 1 1 16 0"/></symbol>
+  <symbol id="i-cloud-slash" viewBox="0 0 256 256"><path fill="currentColor" d="M53.92 34.62a8 8 0 1 0-11.84 10.76l39.24 43.17l-.06.12A65 65 0 0 0 72 88a64 64 0 0 0 0 128h88a87.3 87.3 0 0 0 31.8-5.93l10.28 11.31a8 8 0 1 0 11.84-10.76ZM160 200H72a48 48 0 0 1 0-96c1.1 0 2.2 0 3.3.12A88.4 88.4 0 0 0 72 128a8 8 0 0 0 16 0a72.3 72.3 0 0 1 5.06-26.54l87 95.7A71.7 71.7 0 0 1 160 200m88-72a87.9 87.9 0 0 1-22.35 58.61A8 8 0 0 1 213.71 176a72 72 0 0 0-96.34-106a8 8 0 0 1-9.48-12.89A88 88 0 0 1 248 128"/></symbol>
+  <symbol id="i-caret-right" viewBox="0 0 256 256"><path fill="currentColor" d="m181.66 133.66l-80 80a8 8 0 0 1-11.32-11.32L164.69 128L90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"/></symbol>
+  <symbol id="i-vibrate" viewBox="0 0 256 256"><path fill="currentColor" d="M160 32H96a24 24 0 0 0-24 24v144a24 24 0 0 0 24 24h64a24 24 0 0 0 24-24V56a24 24 0 0 0-24-24m8 168a8 8 0 0 1-8 8H96a8 8 0 0 1-8-8V56a8 8 0 0 1 8-8h64a8 8 0 0 1 8 8Zm48-112v80a8 8 0 0 1-16 0V88a8 8 0 0 1 16 0m32 16v48a8 8 0 0 1-16 0v-48a8 8 0 0 1 16 0M56 88v80a8 8 0 0 1-16 0V88a8 8 0 0 1 16 0m-32 16v48a8 8 0 0 1-16 0v-48a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-github" viewBox="0 0 256 256"><path fill="currentColor" d="M208.31 75.68A59.78 59.78 0 0 0 202.93 28a8 8 0 0 0-6.93-4a59.75 59.75 0 0 0-48 24h-24a59.75 59.75 0 0 0-48-24a8 8 0 0 0-6.93 4a59.78 59.78 0 0 0-5.38 47.68A58.14 58.14 0 0 0 56 104v8a56.06 56.06 0 0 0 48.44 55.47A39.8 39.8 0 0 0 96 192v8H72a24 24 0 0 1-24-24a40 40 0 0 0-40-40a8 8 0 0 0 0 16a24 24 0 0 1 24 24a40 40 0 0 0 40 40h24v16a8 8 0 0 0 16 0v-40a24 24 0 0 1 48 0v40a8 8 0 0 0 16 0v-40a39.8 39.8 0 0 0-8.44-24.53A56.06 56.06 0 0 0 216 112v-8a58.14 58.14 0 0 0-7.69-28.32M200 112a40 40 0 0 1-40 40h-48a40 40 0 0 1-40-40v-8a41.74 41.74 0 0 1 6.9-22.48a8 8 0 0 0 1.1-7.69a43.8 43.8 0 0 1 .79-33.58a43.88 43.88 0 0 1 32.32 20.06a8 8 0 0 0 6.71 3.69h32.35a8 8 0 0 0 6.74-3.69a43.87 43.87 0 0 1 32.32-20.06a43.8 43.8 0 0 1 .77 33.58a8.09 8.09 0 0 0 1 7.65a41.7 41.7 0 0 1 7 22.52Z"/></symbol>
+<symbol id="i-info" viewBox="0 0 256 256"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m16-40a8 8 0 0 1-8 8a16 16 0 0 1-16-16v-40a8 8 0 0 1 0-16a16 16 0 0 1 16 16v40a8 8 0 0 1 8 8m-32-92a12 12 0 1 1 12 12a12 12 0 0 1-12-12"/></symbol>
+</svg>
+
+<p id="insecure" class="banner" hidden>This page is not on https, so the phone blocks location, notifications and install. See README.</p>
+
+<div id="splash" class="splash" aria-hidden="true">
+  <svg class="splash-mark"><use href="#i-mark"/></svg>
+</div>
+
+<main id="auth-view" class="auth" hidden>
+  <div class="stage" aria-hidden="true">
+    <div id="slides" class="slides"></div>
+    <p class="brand brand-large"><svg><use href="#i-mark"/></svg>Pingo</p>
+    <div id="demo" class="demo">
+      <span class="demo-icon"><svg><use href="#i-bell-ringing"/></svg></span>
+      <span class="demo-text"><b id="demo-title"></b><span id="demo-body"></span></span>
+    </div>
+  </div>
+  <div class="auth-sheet">
+    <h1>Reminders that wait at the right place.</h1>
+    <form id="auth-form">
+      <h2 id="auth-title" class="sr-only">Sign in</h2>
+      <label id="name-row" class="field" hidden><span>Name</span><input name="fullName" autocomplete="name" maxlength="255"></label>
+      <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+      <label class="field"><span>Password, 8 characters or more</span>
+        <input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="100" required>
+      </label>
+      <button class="btn primary" type="submit" id="auth-submit">Sign in</button>
+      <button class="btn text" type="button" id="auth-switch">Create an account</button>
+      <p id="auth-note" class="muted note" hidden>This server is not taking new accounts. Ask its owner for one.</p>
+    </form>
+    <p class="credit">Made by <a href="https://github.com/nitesh-narwal" target="_blank" rel="noopener noreferrer">Nitesh</a></p>
+    <p class="credit"><a href="/img/CREDITS.txt" target="_blank" rel="noopener">Photos from Unsplash</a></p>
+  </div>
+</main>
+
+<div id="app-view" hidden>
+  <main id="home-view" class="home">
+    <section class="hero">
+      <div id="sky" class="sky" aria-hidden="true"></div>
+      <header class="topbar">
+        <p class="brand"><svg><use href="#i-mark"/></svg>Pingo</p>
+        <div class="topbar-actions">
+          <span id="offline" class="pill" hidden><svg><use href="#i-cloud-slash"/></svg>Offline</span>
+          <button id="install" class="glass-btn" type="button" hidden><svg><use href="#i-download-simple"/></svg>Install app</button>
+          <button id="settings-open" class="glass-btn round" type="button" aria-label="Settings" title="Settings"><svg><use href="#i-gear-six"/></svg></button>
+        </div>
+      </header>
+
+      <h1 id="headline" class="headline" aria-live="polite"></h1>
+
+      <div id="dial" class="dial">
+        <div class="sweep" aria-hidden="true"></div>
+        <div class="rotor">
+          <svg id="rings" class="rings" aria-hidden="true"></svg>
+          <div id="pins" class="pins"></div>
+        </div>
+        <div id="ripples" class="ripples" aria-hidden="true"></div>
+        <button id="watch" type="button" class="watch">
+          <svg aria-hidden="true"><use id="watch-icon" href="#i-broadcast"/></svg>
+          <span id="watch-label">Start watching</span>
+        </button>
+      </div>
+
+      <div class="status">
+        <p id="gps" class="gps">Location off</p>
+        <div class="senses" role="group" aria-label="Phone features">
+          <button id="sense-compass" type="button" class="sense" aria-pressed="false" aria-label="Compass" title="Compass"><svg><use href="#i-compass"/></svg></button>
+          <button id="sense-voice" type="button" class="sense" aria-pressed="false" aria-label="Speak alerts aloud" title="Speak alerts aloud"><svg><use href="#i-speaker-high"/></svg></button>
+          <button id="sense-car" type="button" class="sense" aria-label="Car Bluetooth" title="Car Bluetooth" hidden><svg><use href="#i-bluetooth"/></svg></button>
+        </div>
+        <label id="awake-row" class="awake"><input id="awake" type="checkbox" class="switch small" checked>Keep screen on</label>
+      </div>
+    </section>
+
+    <div class="content">
+      <section id="park" class="park" hidden>
+        <div class="park-photo" aria-hidden="true"></div>
+        <div class="park-body">
+          <div class="compass" aria-hidden="true"><svg id="park-arrow"><use href="#i-arrow"/></svg></div>
+          <div class="park-text">
+            <h2>Your car</h2>
+            <p id="park-info" class="park-info"></p>
+            <p id="park-note" class="park-note"></p>
+            <p id="park-age" class="park-age"></p>
+          </div>
+        </div>
+        <div class="park-actions">
+          <a id="park-walk" class="btn light" target="_blank" rel="noopener"><svg><use href="#i-person-simple-walk"/></svg>Walk me back</a>
+          <button id="park-clear" type="button" class="btn ghost">Forget spot</button>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button id="park-save" type="button" class="action"><svg><use href="#i-car-simple"/></svg><span>Park here</span></button>
+        <button id="share" type="button" class="action"><svg><use href="#i-share-network"/></svg><span>Share my location</span></button>
+      </div>
+
+      <h2 class="list-title">Your reminders</h2>
+      <ul id="list" class="reminders"></ul>
+
+      <div id="empty" class="empty" hidden>
+        <p>No places yet. Start with one of these, or add your own with the plus button.</p>
+        <div class="tiles">
+          <button type="button" class="tile" data-start="home"><img src="/img/thumb-home.webp" alt=""><span>Leaving home</span></button>
+          <button type="button" class="tile" data-start="shop"><img src="/img/thumb-shop.webp" alt=""><span>Shopping list</span></button>
+          <button type="button" class="tile" data-start="pickup"><img src="/img/thumb-parcel.webp" alt=""><span>Pick up parcel</span></button>
+        </div>
+      </div>
+
+      <p class="footnote"><span id="footnote"></span> <a href="/img/CREDITS.txt" target="_blank" rel="noopener">Photos from Unsplash</a>.</p>
+    </div>
+  </main>
+
+  <main id="map-view" class="map-view" hidden>
+    <div id="overview"></div>
+    <p id="map-hint" class="map-hint" hidden></p>
+    <button id="recenter" type="button" class="recenter" aria-label="Show where I am"><svg><use href="#i-gps-fix"/></svg></button>
+  </main>
+
+  <nav class="tabbar" aria-label="Main">
+    <button type="button" class="tab" data-tab="home" aria-current="page"><svg><use href="#i-target"/></svg><span>Nearby</span></button>
+    <button id="new" type="button" class="fab" aria-label="New reminder"><svg><use href="#i-plus"/></svg></button>
+    <button type="button" class="tab" data-tab="map"><svg><use href="#i-map-trifold"/></svg><span>Map</span></button>
+  </nav>
+</div>
+
+<dialog id="editor" class="sheet" aria-labelledby="editor-title">
+  <form id="reminder-form">
+    <header class="sheet-head">
+      <h2 id="editor-title">New reminder</h2>
+      <button type="button" id="cancel" class="icon-btn" aria-label="Cancel"><svg><use href="#i-x"/></svg></button>
+    </header>
+
+    <div class="sheet-scroll">
+      <div id="templates" class="tiles">
+        <button type="button" class="tile" data-template="home"><img src="/img/thumb-home.webp" alt=""><span>Leaving home</span></button>
+        <button type="button" class="tile" data-template="shop"><img src="/img/thumb-shop.webp" alt=""><span>Shopping list</span></button>
+        <button type="button" class="tile" data-template="pickup"><img src="/img/thumb-parcel.webp" alt=""><span>Pick up once</span></button>
+        <button type="button" class="tile" data-template="stop"><img src="/img/thumb-transit.webp" alt=""><span>Wake me at my stop</span></button>
+        <button type="button" class="tile" data-template="quiet"><img src="/img/thumb-quiet.webp" alt=""><span>Quiet place</span></button>
+        <button type="button" class="tile" data-template="gym"><img src="/img/thumb-gym.webp" alt=""><span>Gym bag</span></button>
+        <button type="button" class="tile" data-template="meds"><img src="/img/thumb-medicine.webp" alt=""><span>Take medicine</span></button>
+        <button type="button" class="tile" data-template="airport"><img src="/img/thumb-transit.webp" alt=""><span>Airport</span></button>
+      </div>
+
+      <label class="field"><span>Title</span><input name="title" required maxlength="200" placeholder="Buy medicines" autocomplete="off"></label>
+      <label id="items-row" class="field"><span>Checklist, one item per line</span><textarea name="items" rows="4"></textarea></label>
+
+      <fieldset>
+        <legend>Where</legend>
+        <button type="button" id="here" class="btn tonal"><svg><use href="#i-gps-fix"/></svg>Use my location</button>
+        <div class="search">
+          <input id="search" type="search" placeholder="Search address" aria-label="Search address">
+          <button type="button" id="search-go" class="btn">Find</button>
+        </div>
+        <div id="results" class="results"></div>
+        <div id="map"></div>
+        <p id="picked" class="muted"></p>
+        <label class="field radius"><span>Alert within <output id="radius-value">150 m</output></span>
+          <input id="radius" name="radius" type="range" min="50" max="5000" step="50" value="150">
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>When</legend>
+        <div class="segmented">
+          <label><input type="radio" name="triggerOn" value="ARRIVE" checked><span>When I arrive</span></label>
+          <label><input type="radio" name="triggerOn" value="LEAVE"><span>When I leave</span></label>
+        </div>
+        <label class="switch-row"><span>Only once, then switch off</span><input type="checkbox" name="oneTime" class="switch"></label>
+        <div class="times">
+          <label class="field"><span>From</span><input type="time" name="activeFrom"></label>
+          <label class="field"><span>Until</span><input type="time" name="activeUntil"></label>
+        </div>
+        <p class="muted">Leave both times empty for all day.</p>
+        <div id="days" class="days"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>How</legend>
+        <label class="switch-row">
+          <span class="switch-text"><b>Wake me up</b><small>Rings like an alarm until you stop it</small></span>
+          <input type="checkbox" name="alarm" class="switch">
+        </label>
+        <label class="switch-row">
+          <span class="switch-text"><b>Silence my phone here</b><small>Android app: vibrate while you are at this place</small></span>
+          <input type="checkbox" name="quiet" class="switch">
+        </label>
+      </fieldset>
+    </div>
+
+    <footer class="sheet-foot">
+      <p id="editor-error" class="error" role="alert"></p>
+      <button type="submit" class="btn primary">Save reminder</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="note-dialog" class="sheet compact" aria-labelledby="note-title">
+  <form id="note-form">
+    <h2 id="note-title">Save parking spot</h2>
+    <label class="field"><span>Note to find it again (floor, pillar, shop)</span><input id="note-input" maxlength="200" autocomplete="off"></label>
+    <p id="note-accuracy" class="muted"></p>
+    <div class="buttons">
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button type="submit" class="btn primary">Save spot</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirm" class="sheet compact" aria-labelledby="confirm-title">
+  <h2 id="confirm-title"></h2>
+  <p class="muted">Its checklist is deleted too.</p>
+  <div class="buttons">
+    <button type="button" class="btn" data-close>Keep it</button>
+    <button type="button" id="confirm-yes" class="btn danger">Delete</button>
+  </div>
+</dialog>
+
+<dialog id="settings" class="sheet" aria-labelledby="settings-title">
+  <header class="sheet-head">
+    <h2 id="settings-title">Settings</h2>
+    <button type="button" class="icon-btn" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+  </header>
+
+  <div class="sheet-scroll">
+    <section class="group">
+      <div class="who">
+        <svg><use href="#i-user-circle"/></svg>
+        <div><b id="who-name"></b><span id="who-email" class="muted"></span></div>
+      </div>
+      <button type="button" id="password-open" class="row-btn" aria-expanded="false">
+        <svg><use href="#i-key"/></svg><span>Change password</span><svg class="chev"><use href="#i-caret-right"/></svg>
+      </button>
+      <form id="password-form" class="inline-form" hidden>
+        <label class="field"><span>Current password</span><input name="current" type="password" autocomplete="current-password" required maxlength="100"></label>
+        <label class="field"><span>New password, 8 characters or more</span><input name="next" type="password" autocomplete="new-password" required minlength="8" maxlength="100"></label>
+        <p id="password-error" class="error" role="alert"></p>
+        <button type="submit" class="btn primary">Save new password</button>
+      </form>
+      <button type="button" id="logout" class="row-btn"><svg><use href="#i-sign-out"/></svg><span>Sign out</span></button>
+    </section>
+
+    <section class="group">
+      <h3>Alerts</h3>
+      <label class="switch-row">
+        <span class="switch-text"><b>Speak alerts aloud</b><small id="speak-hint">Reads the place and its checklist out loud</small></span>
+        <input type="checkbox" id="pref-speak" class="switch">
+      </label>
+      <label class="switch-row">
+        <span class="switch-text"><b>Compass dial</b><small>The dial turns as you turn, so a pin on top is straight ahead</small></span>
+        <input type="checkbox" id="pref-compass" class="switch">
+      </label>
+      <button type="button" id="test-alert" class="btn tonal"><svg><use href="#i-bell-ringing"/></svg>Send a test alert</button>
+    </section>
+
+    <section id="phone-group" class="group" hidden>
+      <h3>This phone</h3>
+      <ul id="health" class="health"></ul>
+      <label class="field"><span>Car Bluetooth</span>
+        <select id="pref-car"></select>
+      </label>
+      <p class="muted">Pingo saves your parking spot the moment the phone disconnects from this device.</p>
+    </section>
+
+    <section id="privacy-group" class="group" hidden>
+      <h3>Privacy</h3>
+      <label class="switch-row">
+        <span class="switch-text"><b>Lock Pingo</b><small id="lock-hint">Ask for your fingerprint, face or screen lock to open it</small></span>
+        <input type="checkbox" id="pref-lock" class="switch">
+      </label>
+      <label class="switch-row">
+        <span class="switch-text"><b>Hide in recent apps</b><small>Blank preview, and screenshots are blocked</small></span>
+        <input type="checkbox" id="pref-hide" class="switch">
+      </label>
+    </section>
+
+    <section id="server-group" class="group" hidden>
+      <h3>Server</h3>
+      <p id="server-url" class="muted"></p>
+      <button type="button" id="change-server" class="btn small">Use another server</button>
+    </section>
+
+    <section class="group">
+      <button type="button" id="about-open" class="row-btn">
+        <svg><use href="#i-info"/></svg><span>About and how to use</span><svg class="chev"><use href="#i-caret-right"/></svg>
+      </button>
+    </section>
+
+    <section class="group">
+      <button type="button" id="delete-open" class="row-btn danger"><svg><use href="#i-trash"/></svg><span>Delete my account</span></button>
+    </section>
+  </div>
+</dialog>
+
+<dialog id="primer" class="sheet primer" aria-labelledby="primer-title">
+  <div class="primer-hero" aria-hidden="true"></div>
+  <div class="primer-body">
+    <h2 id="primer-title">Let Pingo watch while your phone sleeps</h2>
+    <ul class="primer-list">
+      <li><svg><use href="#i-gps-fix"/></svg><span><b>Location, all the time</b>So a reminder rings the moment you arrive, even with the screen off. Your position stays on this phone.</span></li>
+      <li><svg><use href="#i-bell-ringing"/></svg><span><b>Notifications</b>To show the alert and your checklist.</span></li>
+      <li><svg><use href="#i-compass"/></svg><span><b>Compass, sound and vibration</b>Pingo uses these without asking.</span></li>
+    </ul>
+    <div class="buttons">
+      <button type="button" id="primer-later" class="btn">Not now</button>
+      <button type="button" id="primer-go" class="btn primary">Allow and start</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="delete-dialog" class="sheet compact" aria-labelledby="delete-title">
+  <form id="delete-form">
+    <h2 id="delete-title">Delete your account?</h2>
+    <p class="muted">Every reminder, checklist and sign-in is erased from the server. This cannot be undone.</p>
+    <label class="field"><span>Your password</span><input name="password" type="password" autocomplete="current-password" required maxlength="100"></label>
+    <p id="delete-error" class="error" role="alert"></p>
+    <div class="buttons">
+      <button type="button" class="btn" data-close>Keep my account</button>
+      <button type="submit" class="btn danger">Delete everything</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="about" class="sheet" aria-labelledby="about-title">
+  <header class="sheet-head">
+    <h2 id="about-title">About Pingo</h2>
+    <button type="button" class="icon-btn" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+  </header>
+
+  <div class="sheet-scroll about">
+    <section class="about-hero">
+      <svg class="about-mark" aria-hidden="true"><use href="#i-mark"/></svg>
+      <b>Pingo</b>
+      <span id="about-version" class="muted"></span>
+      <p>Reminders that wait at the right place. Walk in, and Pingo speaks up.</p>
+    </section>
+
+    <section class="group">
+      <h3>How to use Pingo</h3>
+      <ol class="steps">
+        <li><span><b>Add a place.</b>Tap + and pick a template or type a title. Tap Use my location, or tap the map, then choose how close counts.</span></li>
+        <li><span><b>Choose when.</b>When you arrive or when you leave. Pick days and hours if it only matters then, or make it a one-time reminder.</span></li>
+        <li><span><b>Add a checklist.</b>Keys, wallet, milk. Tick things off in the alert and they stay ticked.</span></li>
+        <li><span><b>Let it watch.</b>The Android app watches by itself, also with the screen off. In a browser, tap Start watching and keep the page open.</span></li>
+        <li><span><b>Follow the dial.</b>It points to every place around you and turns as you turn. Tap Directions on a place to walk there.</span></li>
+      </ol>
+    </section>
+
+    <section class="group">
+      <h3>More than a reminder</h3>
+      <ul class="tips">
+        <li><svg><use href="#i-alarm"/></svg><span><b>Wake me at my stop</b>An alarm that rings when you get close, also over the lock screen.</span></li>
+        <li><svg><use href="#i-vibrate"/></svg><span><b>Quiet places</b>The phone goes to vibrate at the library or temple, and back when you leave.</span></li>
+        <li><svg><use href="#i-car-simple"/></svg><span><b>Parking spot</b>Save it with one tap, or let your car's Bluetooth do it. Pingo walks you back to it.</span></li>
+        <li><svg><use href="#i-share-network"/></svg><span><b>Share my location</b>Send where you are to WhatsApp, SMS or any app.</span></li>
+        <li><svg><use href="#i-lock-key"/></svg><span><b>Private by design</b>In the Android app your position never leaves the phone. You can also lock Pingo with your screen lock.</span></li>
+      </ul>
+    </section>
+
+    <section class="group author">
+      <h3>Made by Nitesh</h3>
+      <p class="muted">Questions, ideas or a bug? Say hello on GitHub.</p>
+      <a class="btn tonal" href="https://github.com/nitesh-narwal" target="_blank" rel="noopener noreferrer"><svg><use href="#i-github"/></svg>github.com/nitesh-narwal</a>
+    </section>
+
+    <ul class="credits">
+      <li>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors, drawn with Leaflet</li>
+      <li>Photos from <a href="/img/CREDITS.txt" target="_blank" rel="noopener">Unsplash</a></li>
+      <li>Icons by Phosphor, font Overpass</li>
+    </ul>
+  </div>
+</dialog>
+
+<dialog id="alerts" class="takeover" aria-live="assertive" aria-label="Reminder"></dialog>
+
+<div id="toast" role="status" hidden>
+  <span id="toast-text"></span>
+  <button id="toast-action" type="button" hidden></button>
+</div>
+
+<script src="/vendor/leaflet/leaflet.js"></script>
+<script src="/native.js"></script>
+<script src="/scene.js"></script>
+<script src="/senses.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

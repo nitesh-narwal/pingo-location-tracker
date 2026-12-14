@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pingo</string>
+    <string name="tile_label">Pingo</string>
+    <string name="shortcut_park_short">Park here</string>
+    <string name="shortcut_park_long">Save my parking spot</string>
+    <string name="shortcut_share_short">Share location</string>
+    <string name="shortcut_share_long">Share my location</string>
+    <string name="shortcut_new_short">New reminder</string>
+    <string name="shortcut_new_long">Add a place reminder</string>
+</resources>

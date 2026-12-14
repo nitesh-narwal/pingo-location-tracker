@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; img-src data:">
+<meta name="color-scheme" content="dark">
+<title>Pingo</title>
+<style>
+@font-face { font-family: 'Overpass'; font-weight: 100 900; font-display: swap; src: url('fonts/overpass-latin.woff2') format('woff2'); }
+:root { --ink: #101b34; --signal: #2f4bff; --lamp: #ffc24b; --top: 0px; --bottom: 0px; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--ink); color: #fff; font: 400 16px/1.45 'Overpass', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+body { display: flex; flex-direction: column; justify-content: center; padding: calc(var(--top) + 24px) 24px calc(var(--bottom) + 24px); }
+main { width: 100%; max-width: 420px; margin: 0 auto; }
+.dial { position: relative; width: 132px; height: 132px; margin: 0 auto 28px; }
+.dial svg { width: 100%; height: 100%; overflow: visible; }
+.ring { fill: none; stroke: #fff; }
+.ping { fill: none; stroke: var(--lamp); transform-origin: 12px 12px; animation: ping 2.8s cubic-bezier(.2, .6, .3, 1) infinite; }
+.ping.late { animation-delay: 1.4s; }
+@keyframes ping { from { transform: scale(.25); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
+h1 { margin: 0 0 6px; font-size: 2rem; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; text-align: center; }
+.lead { margin: 0 auto 28px; max-width: 30ch; text-align: center; color: #b9c3df; }
+label { display: block; margin: 0 0 8px; font-weight: 700; }
+input { width: 100%; padding: 15px 16px; border: 2px solid #34436b; border-radius: 14px; background: #0b1428; color: #fff; font: inherit; }
+input:focus { outline: none; border-color: var(--signal); box-shadow: 0 0 0 4px rgb(47 75 255 / .28); }
+.hint { margin: 10px 2px 0; font-size: .875rem; color: #9aa7c8; }
+.error { min-height: 1.4em; margin: 12px 2px 0; color: #ff9d7a; font-weight: 600; }
+.row { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+button { padding: 15px 18px; border: 0; border-radius: 14px; font: inherit; font-weight: 800; color: #fff; background: var(--signal); box-shadow: 0 8px 20px rgb(47 75 255 / .32); cursor: pointer; }
+button.quiet { background: transparent; box-shadow: none; color: #cdd6f0; border: 2px solid #34436b; }
+button:disabled { opacity: .6; }
+button:focus-visible { outline: 3px solid var(--lamp); outline-offset: 2px; }
+.off { display: none; }
+body[data-mode="offline"] .setup, body[data-mode="setup"] .offline { display: none; }
+.cloud { display: block; width: 64px; height: 64px; margin: 0 auto 22px; color: var(--lamp); }
+.where { margin: 0 auto 6px; text-align: center; color: #9aa7c8; overflow-wrap: anywhere; }
+.credit { margin: 28px 0 0; text-align: center; font-size: .875rem; color: #9aa7c8; }
+.credit a { color: #cdd6f0; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .ping { animation: none; opacity: 0; } }
+</style>
+</head>
+<body data-mode="setup">
+<main>
+  <section class="setup">
+    <div class="dial" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <circle class="ping" cx="12" cy="12" r="6" stroke-width=".35"/>
+        <circle class="ping late" cx="12" cy="12" r="6" stroke-width=".35"/>
+        <circle class="ring" cx="12" cy="12" r="10.5" stroke-width="1" opacity=".45"/>
+        <circle class="ring" cx="12" cy="12" r="6" stroke-width="1"/>
+        <circle cx="12" cy="12" r="2.8" fill="#ffc24b"/>
+      </svg>
+    </div>
+    <h1>Pingo</h1>
+    <p class="lead">Reminders that wake up when you reach a place.</p>
+    <form id="form" novalidate>
+      <label for="address">Your Pingo server</label>
+      <input id="address" name="address" type="url" inputmode="url" autocomplete="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://pingo.example.com" aria-describedby="hint error">
+      <p class="hint" id="hint">On your home network? Use the computer's address, like http://192.168.1.20:8080</p>
+      <p class="error" id="error" role="alert"></p>
+      <div class="row"><button type="submit" id="go">Connect</button></div>
+    </form>
+    <p class="credit">Made by <a href="https://github.com/nitesh-narwal">Nitesh</a></p>
+  </section>
+
+  <section class="offline">
+    <svg class="cloud" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M53.92 34.62a8 8 0 1 0-11.84 10.76l39.24 43.17l-.06.12A65 65 0 0 0 72 88a64 64 0 0 0 0 128h88a87.3 87.3 0 0 0 31.8-5.93l10.28 11.31a8 8 0 1 0 11.84-10.76ZM160 200H72a48 48 0 0 1 0-96c1.1 0 2.2 0 3.3.12A88.4 88.4 0 0 0 72 128a8 8 0 0 0 16 0a72.3 72.3 0 0 1 5.06-26.54l87 95.7A71.7 71.7 0 0 1 160 200m88-72a87.9 87.9 0 0 1-22.35 58.61A8 8 0 0 1 213.71 176a72 72 0 0 0-96.34-106a8 8 0 0 1-9.48-12.89A88 88 0 0 1 248 128"/></svg>
+    <h1>Can't reach your server</h1>
+    <p class="lead">Pingo keeps watching your places while you are offline. Your reminders will be here when the connection is back.</p>
+    <p class="where" id="where"></p>
+    <div class="row">
+      <button type="button" id="retry">Try again</button>
+      <button type="button" id="change" class="quiet">Use another server</button>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  'use strict';
+  var params = new URLSearchParams(location.search);
+  document.body.dataset.mode = params.get('mode') === 'offline' ? 'offline' : 'setup';
+
+  function shell() { return window.PingoShell || null; }
+  function json(text, fallback) { try { return JSON.parse(text); } catch (e) { return fallback; } }
+
+  function insets() {
+    var s = shell();
+    var i = s ? json(s.insets(), {}) : {};
+    document.documentElement.style.setProperty('--top', (i.top || 0) + 'px');
+    document.documentElement.style.setProperty('--bottom', (i.bottom || 0) + 'px');
+  }
+  insets();
+  window.addEventListener('resize', insets);
+
+  var info = shell() ? json(shell().info(), {}) : {};
+  var address = document.getElementById('address');
+  var error = document.getElementById('error');
+  var go = document.getElementById('go');
+  address.value = info.server || '';
+  document.getElementById('where').textContent = info.server || '';
+
+  var waiting = null;
+  document.getElementById('form').addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (!shell() || waiting) return;
+    error.textContent = '';
+    waiting = String(Date.now());
+    go.disabled = true;
+    go.textContent = 'Connecting…';
+    shell().connect(waiting, address.value);
+  });
+
+  window.shellDone = function (id, ok, message) {
+    if (id !== waiting) return;
+    if (ok) { go.textContent = 'Opening…'; return; }
+    waiting = null;
+    go.disabled = false;
+    go.textContent = 'Connect';
+    error.textContent = message;
+    address.focus();
+  };
+
+  document.getElementById('retry').addEventListener('click', function () { if (shell()) shell().retry(); });
+  document.getElementById('change').addEventListener('click', function () { if (shell()) shell().change(); });
+})();
+</script>
+</body>
+</html>
