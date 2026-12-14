@@ -37,24 +37,56 @@ jobs:
       - name: Push Docker Image to DockerHub
         run: docker push ${{ secrets.DOCKER_USERNAME }}/${{ env.IMAGE_NAME}}:latest
 
-      - name: Deploy to Oracal Cloud
+
+      - name: Deploy to Oracle Cloud
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.OCI_HOST }}
           username: ${{ secrets.OCI_USER }}
           key: ${{ secrets.OCI_SSH_KEY }}
           script: |
-            docker pull ${{ secrets.DOCKER_USERNAME }}/${{ env.IMAGE_NAME }}:latest
-            
-            docker stop ${{ secrets.OCI_CONTAINER_NAME }} || true
-            docker rm ${{ secrets.OCI_CONTAINER_NAME }} || true
-            
+            set -Eeuo pipefail
+
+            IMAGE="${{ secrets.DOCKER_USERNAME }}/${{ env.IMAGE_NAME }}:latest"
+            CONTAINER="${{ secrets.OCI_CONTAINER_NAME }}"
+            ENV_FILE="/home/${{ secrets.OCI_USER }}/apps/location-tracker/.env"
+
+            echo "Checking deployment configuration..."
+
+            if [ -z "$CONTAINER" ]; then
+              echo "ERROR: Container name is empty"
+              exit 1
+            fi
+
+            if [ ! -f "$ENV_FILE" ]; then
+              echo "ERROR: Environment file not found: $ENV_FILE"
+              exit 1
+            fi
+
+            echo "Pulling latest image..."
+            docker pull "$IMAGE"
+
+            echo "Removing previous application container if it exists..."
+            docker rm -f "$CONTAINER" 2>/dev/null || true
+
+            echo "Starting new application container..."
             docker run -d \
-             --name ${{ secrets.OCI_CONTAINER_NAME }} \
-             --restart unless-stopped \
-             --env-file /home/${{ secrets.OCI_USER }}/apps/location-tracker/.env \
-             -p 8090:8090 \
-             ${{ secrets.DOCKER_USERNAME }}/${{ env.IMAGE_NAME }}:latest
-            
-            docker image prune -f
+              --name "$CONTAINER" \
+              --restart unless-stopped \
+              --env-file "$ENV_FILE" \
+              -p 127.0.0.1:8090:8090 \
+              "$IMAGE"
+
+            echo "Checking container status..."
+            sleep 5
+            docker ps -a --filter "name=$CONTAINER"
+
+            if [ "$(docker inspect -f '{{.State.Running}}' "$CONTAINER")" != "true" ]; then
+              echo "ERROR: Container failed to start"
+              docker logs --tail 100 "$CONTAINER"
+              exit 1
+            fi
+
+            echo "Deployment successful!"
+            docker logs --tail 50 "$CONTAINER"
             
