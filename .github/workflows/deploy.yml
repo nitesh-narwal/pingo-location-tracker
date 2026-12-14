@@ -74,7 +74,7 @@ jobs:
               --name "$CONTAINER" \
               --restart unless-stopped \
               --env-file "$ENV_FILE" \
-              -p 127.0.0.1:8090:8090 \
+              -p 127.0.0.1:8090:8080 \
               "$IMAGE"
 
             echo "Checking container status..."
